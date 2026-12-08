@@ -1,0 +1,21 @@
+- generic [active] [ref=e1]:
+  - heading "Local MCP App preview" [level=1] [ref=e2]
+  - paragraph [ref=e3]: This test host calls your real MCP server. Messages below are preview-only, not sent to Copilot Studio.
+  - iframe [ref=e4]:
+    - main [ref=f1e2]:
+      - generic [ref=f1e3]:
+        - img "Friendly robot" [ref=f1e4]
+        - generic [ref=f1e18]:
+          - heading "My Favorites" [level=1] [ref=f1e19]
+          - paragraph [ref=f1e20]: Choose favorites to share with your agent.
+      - group [ref=f1e22]:
+        - generic [ref=f1e23]:
+          - generic [ref=f1e24]: Category
+          - combobox "Category" [disabled] [ref=f1e25]
+        - generic [ref=f1e26]:
+          - generic [ref=f1e27]: Choose a food
+          - combobox "Choose a food" [disabled] [ref=f1e28]
+        - button "Save favorite" [disabled] [ref=f1e29]
+      - status [ref=f1e30]: Connecting to your agent...
+  - heading "Preview conversation" [level=2] [ref=e5]
+  - log [ref=e6]: Connecting...

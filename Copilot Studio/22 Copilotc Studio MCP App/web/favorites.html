@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Favorites</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #fff;
+      --ink: #161616;
+      --muted: #555;
+      --line: #b7b7b7;
+      --button: #efefef;
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --paper: #202020;
+      --ink: #f5f5f5;
+      --muted: #c5c5c5;
+      --line: #777;
+      --button: #333;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--color-background-primary, var(--paper));
+      color: var(--color-text-primary, var(--ink));
+      font: 18px/1.45 "Segoe UI", sans-serif;
+    }
+    main { max-width: 960px; padding: 26px 36px 24px; margin: auto; }
+    header { display: flex; align-items: center; gap: 22px; margin-bottom: 26px; }
+    .avatar { width: 96px; height: 96px; flex: 0 0 auto; border-radius: 17px; }
+    h1 { font-size: 30px; line-height: 1.2; margin: 0 0 12px; font-weight: 700; }
+    header p { margin: 0; color: var(--color-text-secondary, var(--muted)); font-size: 21px; }
+    label { display: block; font-size: 21px; margin-bottom: 5px; font-weight: 500; }
+    .field { margin-bottom: 20px; }
+    select, button {
+      width: 100%; min-height: 59px; border: 1.5px solid var(--line);
+      border-radius: 9px; font: inherit; color: inherit;
+    }
+    select { background: var(--paper); padding: 10px 16px; }
+    #favorite { border-color: var(--ink); }
+    button { background: var(--button); padding: 10px; cursor: pointer; }
+    button:hover:not(:disabled) { border-color: var(--ink); filter: brightness(.97); }
+    button:disabled { cursor: not-allowed; opacity: .6; }
+    :focus-visible { outline: 3px solid #3376c5; outline-offset: 3px; }
+    #status { color: var(--color-text-secondary, var(--muted)); margin: 23px 0 0; min-height: 28px; }
+    #status[data-kind="error"] { color: var(--color-text-danger, #c13222); }
+    #status[data-kind="success"] { color: var(--color-text-success, #247044); }
+    @media (max-width: 480px) {
+      main { padding: 20px; }
+      header { gap: 14px; }
+      .avatar { width: 68px; height: 68px; }
+      h1 { font-size: 25px; margin-bottom: 6px; }
+      header p, label { font-size: 17px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <svg class="avatar" viewBox="0 0 100 100" role="img" aria-label="Friendly robot">
+        <rect width="100" height="100" rx="17" fill="#dddfe1"/>
+        <path d="M0 88h100" stroke="#c4c6c8" stroke-width="3"/>
+        <path d="M50 24V14m0 0-5-4" stroke="#595a63" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="45" cy="10" r="3" fill="#e1ae48"/>
+        <path d="M32 63h36l7 16-9 4-5-13H39l-5 13-9-4z" fill="#d8a949"/>
+        <rect x="37" y="58" width="26" height="24" rx="8" fill="#45495d"/>
+        <path d="m41 80-3 10m21-10 3 10" stroke="#42485b" stroke-width="8"/>
+        <rect x="22" y="28" width="56" height="36" rx="16" fill="#bb8a35"/>
+        <rect x="26" y="25" width="48" height="36" rx="14" fill="#ebc36b"/>
+        <path d="M24 33q26-25 52 0" fill="#4a5269"/>
+        <rect x="29" y="33" width="20" height="17" rx="6" fill="#394151"/>
+        <rect x="52" y="33" width="20" height="17" rx="6" fill="#394151"/>
+        <path d="M49 38h3" stroke="#394151" stroke-width="4"/>
+        <path d="M39 37v6m23-6v6" stroke="#a3d4ed" stroke-width="5" stroke-linecap="round"/>
+        <path d="M44 54q6 5 12 0" fill="none" stroke="#60492c" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <div>
+        <h1>My Favorites</h1>
+        <p>Choose favorites to share with your agent.</p>
+      </div>
+    </header>
+    <form id="favorites">
+      <fieldset id="fields" disabled style="border:0;padding:0;margin:0;min-width:0">
+        <div class="field">
+          <label for="category">Category</label>
+          <select id="category" required></select>
+        </div>
+        <div class="field">
+          <label id="favorite-label" for="favorite">Choose a food</label>
+          <select id="favorite" required></select>
+        </div>
+        <button id="save" type="button">Save favorite</button>
+      </fieldset>
+    </form>
+    <p id="status" role="status" aria-live="polite">Connecting to your agent...</p>
+  </main>
+  <script>
+    "use strict";
+    const category = document.getElementById("category");
+    const favorite = document.getElementById("favorite");
+    const fields = document.getElementById("fields");
+    const save = document.getElementById("save");
+    const status = document.getElementById("status");
+    const pending = new Map();
+    let nextId = 0;
+    let ready = false;
+    let choices = {};
+    let resizeObserver;
+    let previousSize = "";
+
+    function showStatus(text, kind = "") {
+      status.textContent = text;
+      status.dataset.kind = kind;
+    }
+
+    function post(message) {
+      // The parent can be an opaque-origin sandbox proxy; validate inbound source below.
+      window.parent.postMessage({ jsonrpc: "2.0", ...message }, "*");
+    }
+
+    function request(method, params) {
+      return new Promise((resolve, reject) => {
+        const id = `favorites-${++nextId}`;
+        // The host may establish a remote MCP connection before proxying this request.
+        const timer = setTimeout(() => {
+          pending.delete(id);
+          reject(new Error(`${method} timed out. Delivery is unconfirmed; check the conversation before retrying.`));
+        }, 120000);
+        pending.set(id, { resolve, reject, timer });
+        post({ id, method, params });
+      });
+    }
+
+    function applyContext(context = {}) {
+      if (context.theme === "light" || context.theme === "dark") {
+        document.documentElement.dataset.theme = context.theme;
+      }
+      for (const [key, value] of Object.entries(context.styles?.variables || {})) {
+        if (key.startsWith("--") && typeof value === "string") {
+          document.documentElement.style.setProperty(key, value);
+        }
+      }
+    }
+
+    function updateFavorites(selection) {
+      const values = choices[category.value];
+      favorite.replaceChildren(...values.map(value => new Option(value, value)));
+      if (values.includes(selection)) favorite.value = selection;
+      const noun = { Food: "a food", Drink: "a drink", Hobby: "a hobby" }[category.value];
+      document.getElementById("favorite-label").textContent = `Choose ${noun}`;
+    }
+
+    function loadForm(result) {
+      if (result.isError) throw new Error("The agent could not load the favorites form.");
+      const data = result.structuredContent;
+      const expected = ["Food", "Drink", "Hobby"];
+      if (!data || !expected.every(key =>
+        Array.isArray(data.categories?.[key]) && data.categories[key].length &&
+        data.categories[key].every(value => typeof value === "string" && value.length)
+      )) throw new Error("The server returned invalid form options.");
+      choices = data.categories;
+      category.replaceChildren(...expected.map(value => new Option(value, value)));
+      if (expected.includes(data.category)) category.value = data.category;
+      updateFavorites(data.favorite);
+      fields.disabled = false;
+      showStatus("Click Save favorite to share your choice.");
+    }
+
+    window.addEventListener("message", event => {
+      if (event.source !== window.parent) return;
+      const message = event.data;
+      if (!message || message.jsonrpc !== "2.0") return;
+      const waiting = pending.get(message.id);
+      if (waiting && !message.method) {
+        pending.delete(message.id);
+        clearTimeout(waiting.timer);
+        if (message.error) waiting.reject(new Error(message.error.message || "Host request failed."));
+        else if ("result" in message) waiting.resolve(message.result);
+        else waiting.reject(new Error("The host returned an invalid response."));
+        return;
+      }
+      if (!ready) return;
+      if (message.method === "ui/notifications/tool-result") {
+        try { loadForm(message.params); }
+        catch (error) {
+          fields.disabled = true;
+          showStatus(error.message, "error");
+        }
+      } else if (message.method === "ui/notifications/host-context-changed") {
+        applyContext(message.params);
+      } else if (message.id !== undefined) {
+        if (message.method === "ping" || message.method === "ui/resource-teardown") {
+          if (message.method === "ui/resource-teardown") {
+            ready = false;
+            fields.disabled = true;
+            resizeObserver?.disconnect();
+            for (const entry of pending.values()) {
+              clearTimeout(entry.timer);
+              entry.reject(new Error("The favorites form was closed."));
+            }
+            pending.clear();
+          }
+          post({ id: message.id, result: {} });
+        } else {
+          post({ id: message.id, error: { code: -32601, message: "Method not found" } });
+        }
+      }
+    });
+
+    category.addEventListener("change", () => {
+      updateFavorites();
+      showStatus("Click Save favorite to share your choice.");
+    });
+    favorite.addEventListener("change", () => showStatus("Click Save favorite to share your choice."));
+
+    save.addEventListener("click", async () => {
+      if (fields.disabled || !ready) return;
+      fields.disabled = true;
+      save.textContent = "Sharing...";
+      showStatus("Sharing your favorite with your agent...");
+      try {
+        const result = await request("tools/call", {
+          name: "save_favorite",
+          arguments: { category: category.value, favorite: favorite.value }
+        });
+        if (result.isError) {
+          throw new Error(result.content?.find(item => item.type === "text")?.text || "Selection validation failed.");
+        }
+        const selection = result.structuredContent;
+        if (selection?.category !== category.value || selection?.favorite !== favorite.value ||
+            typeof selection?.message !== "string" || !selection.message.length) {
+          throw new Error("The server returned an invalid selection.");
+        }
+        const sent = await request("ui/message", {
+          role: "user", content: [{ type: "text", text: selection.message }]
+        });
+        if (sent.isError) throw new Error("The host could not deliver your choice.");
+        showStatus(`Shared with your agent: ${selection.favorite} (${selection.category}).`, "success");
+      } catch (error) {
+        showStatus(`Not confirmed shared. ${error.message}`, "error");
+      } finally {
+        fields.disabled = !ready;
+        save.textContent = "Save favorite";
+      }
+    });
+
+    async function connect() {
+      if (window.parent === window) {
+        showStatus("Open this form inside an MCP Apps host, or use /preview for a local test.", "error");
+        return;
+      }
+      try {
+        const result = await request("ui/initialize", {
+          appInfo: { name: "my-favorites", version: "1.0.0" },
+          appCapabilities: { availableDisplayModes: ["inline"] },
+          protocolVersion: "2026-01-26"
+        });
+        if (result.protocolVersion !== "2026-01-26") {
+          throw new Error("The host selected an unsupported MCP Apps protocol version.");
+        }
+        applyContext(result.hostContext);
+        ready = true;
+        post({ method: "ui/notifications/initialized", params: {} });
+        showStatus("Loading your favorites form...");
+        resizeObserver = new ResizeObserver(() => {
+          const size = { width: document.documentElement.clientWidth, height: document.body.scrollHeight };
+          const key = JSON.stringify(size);
+          if (key !== previousSize) {
+            previousSize = key;
+            post({ method: "ui/notifications/size-changed", params: size });
+          }
+        });
+        resizeObserver.observe(document.body);
+      } catch (error) {
+        showStatus(`Unable to connect. ${error.message}`, "error");
+      }
+    }
+    connect();
+  </script>
+</body>
+</html>

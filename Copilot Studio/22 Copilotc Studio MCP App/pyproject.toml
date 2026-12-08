@@ -1,0 +1,12 @@
+[project]
+name = "copilot-studio-mcp-app"
+version = "0.1.0"
+requires-python = ">=3.14"
+dependencies = [
+    "mcp[cli]>=1.26,<2",
+]
+
+[[tool.uv.index]]
+name = "microsoft"
+url = "https://packagefeedproxy.microsoft.io/pypi/simple/"
+default = true
