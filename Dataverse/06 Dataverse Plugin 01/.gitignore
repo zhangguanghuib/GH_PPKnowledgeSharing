@@ -1,0 +1,2 @@
+# Keep the local strong-name private key out of source control.
+*.snk
