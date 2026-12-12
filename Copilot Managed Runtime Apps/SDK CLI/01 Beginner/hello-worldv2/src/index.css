@@ -1,0 +1,32 @@
+:root {
+  font-family: 'Aptos', 'Trebuchet MS', sans-serif;
+  color: #233d36;
+  background: #f7f8f2;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  --ink: #233d36;
+  --muted: #64736a;
+  --green: #245c46;
+  --line: #dce2d7;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 360px; }
+button, a { -webkit-tap-highlight-color: transparent; }
+button { font: inherit; cursor: pointer; }
+button:disabled { cursor: default; opacity: .45; }
+button, a { touch-action: manipulation; }
+button:focus-visible, a:focus-visible, [tabindex]:focus-visible { outline: 3px solid #ba5c34; outline-offset: 4px; }
+button { color: inherit; }
+a { color: inherit; }
+button svg { flex-shrink: 0; }
+svg { width: 22px; height: 22px; }
+h1, h2, h3, p { margin: 0; }
+button { border: 0; }
+::selection { color: #fff; background: #245c46; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; scroll-behavior: auto !important; transition: none !important; }
+}

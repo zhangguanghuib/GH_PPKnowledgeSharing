@@ -1,0 +1,23 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/copilot-managed-runtime/config/v0.0/schema.json",
+  "version": "0.0",
+  "appId": "8ac42e43-c3fc-4104-be2d-056c44f53a18",
+  "appDisplayName": "Hello World V2",
+  "environmentId": "13513435-755f-e5a9-872b-33ed77034115",
+  "repoType": "native",
+  "cloud": "public",
+  "buildPath": "./dist",
+  "buildCommand": "npm run build",
+  "buildEntryPoint": "index.html",
+  "repositoryId": "281b9289-413d-4a9b-990a-43810679b22f",
+  "connectionReferences": {
+    "ec0db5e2-de11-45dd-a4ed-049ffd63626c": {
+      "id": "/providers/Microsoft.PowerApps/apis/shared_office365users",
+      "displayName": "Office 365 Users",
+      "dataSources": [
+        "office365users"
+      ],
+      "dataSets": {}
+    }
+  }
+}
