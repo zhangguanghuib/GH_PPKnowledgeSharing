@@ -1,0 +1,23 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Debug CustomApi.Query",
+      "type": "clr",
+      "request": "launch",
+      "program": "${workspaceFolder}\\CustomApi.Query\\bin\\Debug\\net48\\CustomApi.Query.exe",
+      "cwd": "${workspaceFolder}",
+      "preLaunchTask": "Build CustomApi.Query (Debug)",
+      "env": {
+        "DATAVERSE_ORGANIZATION_URL": "${input:dataverseOrganizationUrl}"
+      }
+    }
+  ],
+  "inputs": [
+    {
+      "id": "dataverseOrganizationUrl",
+      "type": "promptString",
+      "description": "Enter the Dataverse organization HTTPS URL (for example https://your-org.crm.dynamics.com)"
+    }
+  ]
+}

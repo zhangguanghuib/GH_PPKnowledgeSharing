@@ -1,0 +1,13 @@
+<customapirequestparameter uniquename="StringParameter">
+  <description default="The string to reverse.">
+    <label description="The string to reverse." languagecode="1033" />
+  </description>
+  <displayname default="String Parameter">
+    <label description="String Parameter" languagecode="1033" />
+  </displayname>
+  <iscustomizable>0</iscustomizable>
+  <isoptional>0</isoptional>
+  <logicalentityname />
+  <name>sample_CustomAPIExample.StringParameter</name>
+  <type>10</type>
+</customapirequestparameter>

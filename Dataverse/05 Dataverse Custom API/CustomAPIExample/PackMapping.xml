@@ -1,0 +1,3 @@
+<Mapping>
+  <FileToFile map="PluginAssemblies\**\CustomApiPlugin.dll" to="%CUSTOM_API_PLUGIN_DLL%" />
+</Mapping>

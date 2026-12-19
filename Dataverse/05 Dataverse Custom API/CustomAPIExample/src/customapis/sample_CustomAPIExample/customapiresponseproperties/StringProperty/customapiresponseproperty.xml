@@ -1,0 +1,12 @@
+<customapiresponseproperty uniquename="StringProperty">
+  <description default="The reversed string.">
+    <label description="The reversed string." languagecode="1033" />
+  </description>
+  <displayname default="String Property">
+    <label description="String Property" languagecode="1033" />
+  </displayname>
+  <iscustomizable>0</iscustomizable>
+  <logicalentityname />
+  <name>sample_CustomAPIExample.StringProperty</name>
+  <type>10</type>
+</customapiresponseproperty>

@@ -1,0 +1,19 @@
+<customapi uniquename="sample_CustomAPIExample">
+  <allowedcustomprocessingsteptype>0</allowedcustomprocessingsteptype>
+  <bindingtype>0</bindingtype>
+  <boundentitylogicalname />
+  <description default="Reverses the supplied string.">
+    <label description="Reverses the supplied string." languagecode="1033" />
+  </description>
+  <displayname default="Reverse String">
+    <label description="Reverse String" languagecode="1033" />
+  </displayname>
+  <iscustomizable>0</iscustomizable>
+  <executeprivilegename />
+  <isfunction>0</isfunction>
+  <isprivate>0</isprivate>
+  <name>sample_CustomAPIExample</name>
+  <plugintypeid>
+    <plugintypeexportkey>6ebde2b3-303d-44fd-998d-eaf4e5fd9c9a</plugintypeexportkey>
+  </plugintypeid>
+</customapi>
