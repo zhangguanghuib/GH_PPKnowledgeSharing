@@ -1,0 +1,29 @@
+{
+    // Use IntelliSense to learn about possible attributes.
+    // Hover to view descriptions of existing attributes.
+    // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "C#: WebAccessPlugin.Console Debug",
+            "type": "dotnet",
+            "request": "launch",
+            "projectPath": "${workspaceFolder}/WebAccessPlugin.Console/WebAccessPlugin.Console.csproj"
+        },
+        {
+            "name": "C#: RetrieveMultipleAccountPreOperation.ConsoleTest [RetrieveMultipleAccountPreOperation.ConsoleTest]",
+            "type": "dotnet",
+            "request": "launch",
+            "projectPath": "${workspaceFolder}/RetrieveMultipleAccountPreOperation.ConsoleTest/RetrieveMultipleAccountPreOperation.ConsoleTest.csproj",
+            "launchProfileName": "RetrieveMultipleAccountPreOperation.ConsoleTest",
+            "launchConfigurationId": "RetrieveMultipleAccountPreOperation.ConsoleTest"
+        },
+        {
+            "name": "C#: FetchXML Export and Cleanup (Live Dataverse)",
+            "type": "dotnet",
+            "request": "launch",
+            "projectPath": "${workspaceFolder}/ExportDataUsingFetchXmlToAnnotation.ConsoleTest/ExportDataUsingFetchXmlToAnnotation.ConsoleTest.csproj",
+            "launchProfileName": "FetchXML Export and Cleanup (Live Dataverse)"
+        }
+    ]
+}

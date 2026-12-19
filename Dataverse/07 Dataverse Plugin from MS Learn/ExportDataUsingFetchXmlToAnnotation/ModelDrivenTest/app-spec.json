@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 2,
+  "minimumPluginVersion": "2.21.0",
+  "createIdentity": "stable-v1",
+  "solution": {
+    "uniqueName": "PlugInFromLearnDoc",
+    "displayName": "PlugInFromLearnDoc",
+    "publisherPrefix": "aia"
+  },
+  "app": {
+    "uniqueName": "aia_FetchXmlExportCleanupTest",
+    "name": "FetchXML Export and Cleanup Test",
+    "description": "Verify the FetchXML export and scoped cleanup plug-ins against one test Account.",
+    "aiDescription": "An administrator test app for the FetchXML-to-CSV and note cleanup actions. It does not test the Account follow-up task plug-in.",
+    "newLook": true
+  },
+  "entities": [],
+  "webResources": [
+    {
+      "name": "aia_/fetchxml-test/index.html",
+      "displayName": "FetchXML Export and Cleanup Test",
+      "type": "html",
+      "contentPath": "index.html"
+    },
+    {
+      "name": "aia_/fetchxml-test/test.js",
+      "displayName": "FetchXML Export and Cleanup Test Script",
+      "type": "js",
+      "contentPath": "test.js"
+    }
+  ],
+  "appShell": {
+    "areas": [
+      {
+        "label": "Plug-in Tests",
+        "groups": [
+          {
+            "label": "FetchXML",
+            "subAreas": [
+              { "url": "$webresource:aia_/fetchxml-test/index.html", "title": "Export and Cleanup" }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

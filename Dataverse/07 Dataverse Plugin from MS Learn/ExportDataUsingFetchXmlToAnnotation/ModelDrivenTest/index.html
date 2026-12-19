@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FetchXML Export and Cleanup Test</title>
+  <style>
+    :root { color-scheme: light; --ink: #162b28; --muted: #48615c; --line: #c1d0c8; --paper: #f8faf6; --accent: #16574d; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.55 "Segoe UI", sans-serif; }
+    main { max-width: 60rem; margin: auto; padding: clamp(1rem, 5vw, 4rem); }
+    header { border-block-start: .4rem solid var(--accent); padding-block: 1.5rem; }
+    .label { font: 700 .78rem/1.3 Consolas, monospace; text-transform: uppercase; letter-spacing: .12em; color: var(--accent); }
+    h1 { font: 600 clamp(2rem, 5vw, 3.6rem)/1.06 Georgia, serif; margin: .5rem 0; }
+    h2 { font: 600 1.55rem Georgia, serif; margin-block: 0 .5rem; }
+    p { margin: .5rem 0; }
+    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 1rem; }
+    section { padding: 1.25rem; background: white; border: 1px solid var(--line); }
+    button { font: inherit; font-weight: 600; padding: .5rem 1rem; border: 1px solid var(--accent); border-radius: .2rem; background: var(--accent); color: white; cursor: pointer; margin-block: .75rem; }
+    button:focus-visible { outline: .15rem solid var(--ink); outline-offset: .2rem; }
+    button:disabled { background: #e8efeb; border-color: var(--line); color: var(--muted); cursor: default; }
+    #cleanup { background: white; color: var(--accent); }
+    #cleanup:disabled { background: #e8efeb; color: var(--muted); }
+    pre { white-space: pre-wrap; overflow-wrap: anywhere; padding: .75rem; background: #edf3ed; }
+    code { overflow-wrap: anywhere; }
+    .muted { color: var(--muted); }
+  </style>
+  <script src="test.js?v=2" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="label">Dataverse / Plug-in verification</p>
+      <h1>FetchXML export &amp; cleanup</h1>
+      <p>Export only the ID of one test Account, inspect the CSV, then delete the note created by that export. The Account is not changed.</p>
+      <p class="muted">Keep this page open until cleanup is confirmed. Both actions use your signed-in Dataverse permissions.</p>
+    </header>
+    <div class="steps">
+      <section aria-labelledby="export-title">
+        <p class="label">01 / Create and inspect</p>
+        <h2 id="export-title">Export test Account</h2>
+        <button id="export" type="button" disabled>Run export</button>
+        <p id="export-status" role="status">Preparing test controls.</p>
+        <p>AnnotationId: <code id="note-id">Not returned yet</code></p>
+        <pre id="csv" hidden aria-label="CSV preview"></pre>
+      </section>
+      <section aria-labelledby="cleanup-title">
+        <p class="label">02 / Remove and verify</p>
+        <h2 id="cleanup-title">Clean up export note</h2>
+        <button id="cleanup" type="button" disabled>Delete export note</button>
+        <p id="cleanup-status" role="status">Waiting for an AnnotationId from export.</p>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

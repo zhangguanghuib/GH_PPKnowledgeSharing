@@ -1,0 +1,8 @@
+{
+  "profiles": {
+    "FetchXML Export and Cleanup (Live Dataverse)": {
+      "commandName": "Project",
+      "commandLineArgs": "--run"
+    }
+  }
+}
