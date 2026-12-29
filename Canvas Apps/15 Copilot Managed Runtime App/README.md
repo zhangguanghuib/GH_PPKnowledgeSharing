@@ -15,3 +15,6 @@ https://learn.microsoft.com/en-us/microsoft-copilot-studio/apps-experience/publi
 
 <img width="1137" height="682" alt="image" src="https://github.com/user-attachments/assets/a4911d46-0e33-4b94-9400-7c716ecdde8e" />
 
+5. License requirement
+
+<img width="741" height="230" alt="image" src="https://github.com/user-attachments/assets/38313600-6257-45a4-ac75-1792057bccc4" />
