@@ -1,0 +1,17 @@
+**/bin/
+**/obj/
+**/TestResults/
+.azure/publish/
+.azure/test-results/
+.azure/*
+!.azure/provision.ps1
+!.azure/deploy.ps1
+!.azure/verify.ps1
+*.user
+.env
+.env.*
+!.env.example
+**/appsettings.Local.json
+*.pem
+*.key
+*.p12

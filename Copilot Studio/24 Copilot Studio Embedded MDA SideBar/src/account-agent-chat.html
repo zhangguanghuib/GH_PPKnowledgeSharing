@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PyTorch Agent</title>
+  <link rel="stylesheet" href="crd96_accountagent_chat.css">
+</head>
+<body>
+  <main>
+    <header>
+      <div class="eyebrow">ACCOUNT ASSISTANT</div>
+      <h1>PyTorch Agent</h1>
+      <p>Messages include the current Account name, phone, website and addresses, including unsaved changes.</p>
+    </header>
+    <div id="messages" role="log" aria-live="polite" aria-label="Conversation"></div>
+    <p id="status" role="status">Sign in to start a conversation.</p>
+    <button id="sign-in" type="button">Sign in</button>
+    <form id="composer" hidden>
+      <label for="message">Your message</label>
+      <div class="compose-row">
+        <textarea id="message" rows="2" maxlength="4000" required placeholder="Ask a question"></textarea>
+        <button id="send" type="submit">Send</button>
+      </div>
+    </form>
+  </main>
+  <script src="crd96_accountagent_chat.js"></script>
+</body>
+</html>

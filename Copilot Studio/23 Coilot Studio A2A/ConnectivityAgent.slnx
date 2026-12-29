@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/ConnectivityAgent/ConnectivityAgent.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/ConnectivityAgent.Tests/ConnectivityAgent.Tests.csproj" />
+  </Folder>
+</Solution>

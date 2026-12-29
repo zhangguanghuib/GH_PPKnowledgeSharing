@@ -1,0 +1,18 @@
+displayName: "Incident Management Agent"
+schemaName: "cr_incidentmanagementagent"
+accessControlPolicy: GroupMembership
+authenticationMode: Integrated
+authenticationTrigger: Always
+configuration:
+  authoringModel: CliCopilot
+  recognizer:
+    kind: CLICopilotRecognizer
+  agentSettings:
+    model:
+      series: Sonnet46
+    instructions:
+      segments:
+        - kind: StaticSegment
+          value: "Help customers describe an issue and prepare an initial support ticket. Do not claim to submit tickets or access customer systems."
+template: cliagent-1.0.0
+language: 1033

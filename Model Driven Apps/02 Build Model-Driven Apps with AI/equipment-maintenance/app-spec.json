@@ -1,0 +1,746 @@
+{
+  "schemaVersion": 2,
+  "minimumPluginVersion": "2.21.0",
+  "createIdentity": "stable-v1",
+  "solution": {
+    "uniqueName": "EquipmentMaintenance",
+    "displayName": "Equipment Maintenance",
+    "publisherPrefix": "guanghui"
+  },
+  "app": {
+    "name": "Equipment Maintenance",
+    "description": "Track equipment, triage maintenance requests, and assign and complete maintenance work.",
+    "aiDescription": "For maintenance managers and technicians managing internal equipment maintenance requests and assigned work. Separate from Dynamics 365 Field Service; excludes inventory, purchasing, invoicing, and preventive maintenance scheduling.",
+    "newLook": true
+  },
+  "entities": [
+    {
+      "schemaName": "guanghui_equipment",
+      "displayName": "Equipment",
+      "pluralName": "Equipment",
+      "description": "Internal equipment register used to identify assets requiring maintenance, separate from Field Service customer assets.",
+      "vectorIcon": "guanghui_equipment_icon",
+      "iconDescription": "an equipment cabinet with a small wrench",
+      "primaryAttribute": {
+        "schemaName": "guanghui_name",
+        "displayName": "Equipment Name",
+        "required": true,
+        "maxLength": 150
+      },
+      "quickFind": {
+        "findColumns": [
+          "guanghui_name",
+          "guanghui_assettag",
+          "guanghui_serialnumber"
+        ]
+      },
+      "columns": [
+        {
+          "schemaName": "guanghui_assettag",
+          "displayName": "Asset Tag",
+          "type": "Text",
+          "description": "Internal identifier used to find the equipment in the register."
+        },
+        {
+          "schemaName": "guanghui_serialnumber",
+          "displayName": "Serial Number",
+          "type": "Text",
+          "description": "Manufacturer identifier used to distinguish equipment of the same model."
+        },
+        {
+          "schemaName": "guanghui_location",
+          "displayName": "Location",
+          "type": "Text",
+          "description": "Physical location where a technician can find the equipment."
+        },
+        {
+          "schemaName": "guanghui_status",
+          "displayName": "Equipment Status",
+          "type": "Choice",
+          "required": true,
+          "options": [
+            "Operational",
+            "Needs Maintenance",
+            "Out of Service"
+          ],
+          "description": "Current operational condition, maintained manually by the maintenance manager."
+        },
+        {
+          "schemaName": "guanghui_notes",
+          "displayName": "Notes",
+          "type": "Memo",
+          "description": "Useful equipment details and maintenance context for technicians."
+        }
+      ]
+    },
+    {
+      "schemaName": "guanghui_maintenancerequest",
+      "displayName": "Maintenance Request",
+      "pluralName": "Maintenance Requests",
+      "description": "An equipment issue recorded and triaged by a maintenance manager, with its own resolution status.",
+      "vectorIcon": "guanghui_maintenancerequest_icon",
+      "iconDescription": "a document with an alert mark",
+      "primaryAttribute": {
+        "schemaName": "guanghui_name",
+        "displayName": "Request Title",
+        "required": true,
+        "maxLength": 150
+      },
+      "quickFind": {
+        "findColumns": [
+          "guanghui_name"
+        ]
+      },
+      "columns": [
+        {
+          "schemaName": "guanghui_description",
+          "displayName": "Description",
+          "type": "Memo",
+          "description": "Reported symptoms and context needed to triage the equipment issue."
+        },
+        {
+          "schemaName": "guanghui_priority",
+          "displayName": "Priority",
+          "type": "Choice",
+          "required": true,
+          "options": [
+            "Low",
+            "Normal",
+            "High",
+            "Critical"
+          ],
+          "description": "Urgency used by managers to prioritize maintenance requests."
+        },
+        {
+          "schemaName": "guanghui_status",
+          "displayName": "Request Status",
+          "type": "Choice",
+          "required": true,
+          "options": [
+            "New",
+            "Triaged",
+            "In Progress",
+            "Resolved",
+            "Cancelled"
+          ],
+          "description": "Manually maintained request lifecycle; closing a work order does not change it automatically."
+        },
+        {
+          "schemaName": "guanghui_duedate",
+          "displayName": "Due Date",
+          "type": "DateTime",
+          "dateFormat": "DateOnly",
+          "dateTimeBehavior": "DateOnly",
+          "description": "Target resolution date; an unresolved request becomes overdue after this calendar date."
+        },
+        {
+          "schemaName": "guanghui_resolutionnotes",
+          "displayName": "Resolution Notes",
+          "type": "Memo",
+          "description": "Manager's record of how the reported issue was resolved."
+        }
+      ]
+    },
+    {
+      "schemaName": "guanghui_workorder",
+      "displayName": "Work Order",
+      "pluralName": "Work Orders",
+      "description": "Maintenance work assigned through record ownership to a technician, separate from Dynamics 365 Field Service work orders.",
+      "vectorIcon": "guanghui_workorder_icon",
+      "iconDescription": "a clipboard with a checkmark",
+      "primaryAttribute": {
+        "schemaName": "guanghui_name",
+        "displayName": "Work Order Number",
+        "required": true,
+        "autoNumberFormat": "WO-{SEQNUM:5}",
+        "maxLength": 100
+      },
+      "quickFind": {
+        "findColumns": [
+          "guanghui_name",
+          "guanghui_summary"
+        ]
+      },
+      "columns": [
+        {
+          "schemaName": "guanghui_summary",
+          "displayName": "Summary",
+          "type": "Text",
+          "required": true,
+          "maxLength": 200,
+          "description": "Short description of the maintenance task the technician must perform."
+        },
+        {
+          "schemaName": "guanghui_priority",
+          "displayName": "Priority",
+          "type": "Choice",
+          "required": true,
+          "options": [
+            "Low",
+            "Normal",
+            "High",
+            "Critical"
+          ],
+          "description": "Urgency used to prioritize assigned maintenance work."
+        },
+        {
+          "schemaName": "guanghui_status",
+          "displayName": "Work Order Status",
+          "type": "Choice",
+          "required": true,
+          "options": [
+            "Open",
+            "In Progress",
+            "On Hold",
+            "Completed",
+            "Cancelled"
+          ],
+          "description": "Manually maintained progress of the assigned maintenance task."
+        },
+        {
+          "schemaName": "guanghui_duedate",
+          "displayName": "Due Date",
+          "type": "DateTime",
+          "dateFormat": "DateOnly",
+          "dateTimeBehavior": "DateOnly",
+          "description": "Target completion date; unfinished work becomes overdue after this calendar date."
+        },
+        {
+          "schemaName": "guanghui_completiondate",
+          "displayName": "Completion Date",
+          "type": "DateTime",
+          "dateFormat": "DateOnly",
+          "dateTimeBehavior": "DateOnly",
+          "description": "Date the technician records that the maintenance work was completed."
+        },
+        {
+          "schemaName": "guanghui_workperformed",
+          "displayName": "Work Performed",
+          "type": "Memo",
+          "description": "Technician's account of actions taken, findings, and completion details."
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "type": "OneToMany",
+      "referenced": "guanghui_equipment",
+      "referencing": "guanghui_maintenancerequest",
+      "lookup": {
+        "schemaName": "guanghui_EquipmentId",
+        "displayName": "Equipment"
+      }
+    },
+    {
+      "type": "OneToMany",
+      "referenced": "guanghui_equipment",
+      "referencing": "guanghui_workorder",
+      "lookup": {
+        "schemaName": "guanghui_EquipmentId",
+        "displayName": "Equipment"
+      }
+    },
+    {
+      "type": "OneToMany",
+      "referenced": "guanghui_maintenancerequest",
+      "referencing": "guanghui_workorder",
+      "lookup": {
+        "schemaName": "guanghui_MaintenanceRequestId",
+        "displayName": "Source Request"
+      }
+    }
+  ],
+  "webResources": [
+    {
+      "name": "guanghui_equipment_icon",
+      "displayName": "Equipment Icon",
+      "type": "svg",
+      "content": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='currentColor' fill-rule='evenodd' d='M4 3h12v18H4V3Zm2 2v14h8V5H6Zm2 2h4v2H8V7Zm0 4h4v2H8v-2Z'/><path fill='currentColor' d='M20 5a4 4 0 0 0-4 5l-4 7 2 1 4-7a4 4 0 0 0 4-5l-2 2-2-1 2-2Z'/></svg>"
+    },
+    {
+      "name": "guanghui_maintenancerequest_icon",
+      "displayName": "Maintenance Request Icon",
+      "type": "svg",
+      "content": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='currentColor' fill-rule='evenodd' d='M5 2h10l4 4v16H5V2Zm2 2v16h10V7h-4V4H7Z'/><path fill='currentColor' d='M11 9h2v6h-2V9Zm0 8h2v2h-2v-2Z'/></svg>"
+    },
+    {
+      "name": "guanghui_workorder_icon",
+      "displayName": "Work Order Icon",
+      "type": "svg",
+      "content": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='currentColor' fill-rule='evenodd' d='M8 2h8v2h4v18H4V4h4V2Zm2 2v2h4V4h-4ZM6 6v14h12V6h-2v2H8V6H6Z'/><path fill='currentColor' d='m8 13 3 3 5-5-1.4-1.4-3.6 3.6-1.6-1.6L8 13Z'/></svg>"
+    }
+  ],
+  "forms": [
+    {
+      "entity": "guanghui_equipment",
+      "type": "main",
+      "name": "Equipment Details",
+      "layout": "auto",
+      "description": "Review the equipment register entry and its related maintenance requests and work orders.",
+      "subgrids": [
+        {
+          "childEntity": "guanghui_maintenancerequest",
+          "view": "Maintenance Request Register",
+          "label": "Maintenance Requests"
+        },
+        {
+          "childEntity": "guanghui_workorder",
+          "view": "Maintenance Work Order Register",
+          "label": "Work Orders"
+        }
+      ]
+    },
+    {
+      "entity": "guanghui_maintenancerequest",
+      "type": "main",
+      "name": "Maintenance Request Details",
+      "layout": "auto",
+      "description": "Record an equipment issue, triage its urgency, and track related work and resolution.",
+      "subgrids": [
+        {
+          "childEntity": "guanghui_workorder",
+          "view": "Maintenance Work Order Register",
+          "label": "Related Work Orders"
+        }
+      ]
+    },
+    {
+      "entity": "guanghui_workorder",
+      "type": "main",
+      "name": "Work Order Details",
+      "layout": "auto",
+      "description": "Record the maintenance task and completion details. Managers assign the record to a technician using the standard Assign action.",
+      "fieldOptions": {
+        "guanghui_name": {
+          "readOnly": true
+        }
+      }
+    }
+  ],
+  "views": [
+    {
+      "entity": "guanghui_equipment",
+      "name": "Equipment Register",
+      "reconcile": "declared",
+      "description": "Browse active equipment by name, location, and operational condition.",
+      "columns": [
+        "guanghui_name",
+        "guanghui_assettag",
+        "guanghui_location",
+        "guanghui_status"
+      ],
+      "sort": [
+        {
+          "attr": "guanghui_name",
+          "dir": "asc"
+        }
+      ],
+      "activeOnly": true
+    },
+    {
+      "entity": "guanghui_maintenancerequest",
+      "name": "Maintenance Request Register",
+      "reconcile": "declared",
+      "description": "Review all active maintenance requests, including resolved history, most recently created first.",
+      "columns": [
+        "guanghui_name",
+        "guanghui_equipmentid",
+        "guanghui_priority",
+        "guanghui_status",
+        "guanghui_duedate"
+      ],
+      "sort": [
+        {
+          "attr": "createdon",
+          "dir": "desc"
+        }
+      ],
+      "activeOnly": true
+    },
+    {
+      "entity": "guanghui_maintenancerequest",
+      "name": "Requests Awaiting Triage",
+      "reconcile": "declared",
+      "description": "New maintenance requests needing a manager's assessment, oldest first.",
+      "columns": [
+        "guanghui_name",
+        "guanghui_equipmentid",
+        "guanghui_priority",
+        "createdon"
+      ],
+      "sort": [
+        {
+          "attr": "createdon",
+          "dir": "asc"
+        }
+      ],
+      "activeOnly": true,
+      "filters": [
+        {
+          "attr": "guanghui_status",
+          "op": "eq",
+          "value": "New"
+        }
+      ]
+    },
+    {
+      "entity": "guanghui_maintenancerequest",
+      "name": "Open Maintenance Requests",
+      "reconcile": "declared",
+      "description": "Unresolved maintenance requests sorted by due date. Exact overdue reporting is available on Maintenance Overview.",
+      "columns": [
+        "guanghui_name",
+        "guanghui_equipmentid",
+        "guanghui_priority",
+        "guanghui_status",
+        "guanghui_duedate"
+      ],
+      "sort": [
+        {
+          "attr": "guanghui_duedate",
+          "dir": "asc"
+        }
+      ],
+      "activeOnly": true,
+      "filters": [
+        {
+          "attr": "guanghui_status",
+          "op": "not-in",
+          "values": [
+            "Resolved",
+            "Cancelled"
+          ]
+        }
+      ]
+    },
+    {
+      "entity": "guanghui_workorder",
+      "name": "Maintenance Work Order Register",
+      "reconcile": "declared",
+      "description": "Review work orders with their assigned owner, equipment, progress, and due date.",
+      "columns": [
+        "guanghui_name",
+        "guanghui_summary",
+        "guanghui_equipmentid",
+        "ownerid",
+        "guanghui_status",
+        "guanghui_duedate"
+      ],
+      "sort": [
+        {
+          "attr": "guanghui_duedate",
+          "dir": "asc"
+        }
+      ],
+      "activeOnly": true
+    },
+    {
+      "entity": "guanghui_workorder",
+      "name": "My Open Work Orders",
+      "reconcile": "declared",
+      "description": "Current user's unfinished assigned maintenance work, earliest due first.",
+      "columns": [
+        "guanghui_name",
+        "guanghui_summary",
+        "guanghui_equipmentid",
+        "guanghui_priority",
+        "guanghui_status",
+        "guanghui_duedate"
+      ],
+      "sort": [
+        {
+          "attr": "guanghui_duedate",
+          "dir": "asc"
+        }
+      ],
+      "activeOnly": true,
+      "filters": [
+        {
+          "attr": "ownerid",
+          "op": "eq-userid"
+        },
+        {
+          "attr": "guanghui_status",
+          "op": "not-in",
+          "values": [
+            "Completed",
+            "Cancelled"
+          ]
+        }
+      ]
+    },
+    {
+      "entity": "guanghui_workorder",
+      "name": "Open Maintenance Work Orders",
+      "reconcile": "declared",
+      "description": "Unfinished maintenance work sorted by due date. Exact overdue reporting is available on Maintenance Overview.",
+      "columns": [
+        "guanghui_name",
+        "guanghui_summary",
+        "ownerid",
+        "guanghui_priority",
+        "guanghui_status",
+        "guanghui_duedate"
+      ],
+      "sort": [
+        {
+          "attr": "guanghui_duedate",
+          "dir": "asc"
+        }
+      ],
+      "activeOnly": true,
+      "filters": [
+        {
+          "attr": "guanghui_status",
+          "op": "not-in",
+          "values": [
+            "Completed",
+            "Cancelled"
+          ]
+        }
+      ]
+    }
+  ],
+  "charts": [
+    {
+      "entity": "guanghui_workorder",
+      "name": "Maintenance Work Orders by Priority",
+      "reconcile": "declared",
+      "description": "Count work orders by urgency to understand the maintenance workload.",
+      "groupBy": "guanghui_priority",
+      "measure": "count",
+      "chartType": "Pie"
+    },
+    {
+      "entity": "guanghui_workorder",
+      "name": "Maintenance Work Orders by Status",
+      "reconcile": "declared",
+      "description": "Count work orders by lifecycle status to review progress and backlog.",
+      "groupBy": "guanghui_status",
+      "measure": "count",
+      "chartType": "Column"
+    }
+  ],
+  "pages": [
+    {
+      "key": "maintenance-overview",
+      "name": "Maintenance Overview",
+      "purpose": "Read-only maintenance landing page using live Dataverse data and the signed-in user's existing access. Show equipment needing maintenance or out of service, open request count, overdue request count, open work order count, and overdue work order count. Show actionable lists of overdue requests and work orders with equipment, priority, status, due date, and work-order owner. An item is overdue only when its DateOnly due date is before the user's current calendar date and its status is not Resolved/Cancelled for requests or Completed/Cancelled for work orders. Null due dates are not overdue. Technicians see only work orders their effective Dataverse access allows; label these counts as accessible work, not organization-wide totals. Use verified column metadata and choice values from RuntimeTypes; never guess option numbers. Resolve owner display names using formatted values, and navigate to native model-driven record forms for updates and the standard Assign action. Provide refresh, loading, genuine empty states, and explicit error/retry states. Do not mask failures with zero totals. Implement paginated/aggregate queries so counts and lists are not silently truncated; distinguish incomplete totals if any query limit is reached. Use standard Fluent UI styling without custom brand colors. No mock data, connectors, telemetry, custom approval process, or classic dashboard.",
+      "dataSources": [
+        "guanghui_equipment",
+        "guanghui_maintenancerequest",
+        "guanghui_workorder"
+      ],
+      "source": {
+        "kind": "tsx",
+        "codeFile": "maintenance-overview.tsx"
+      }
+    }
+  ],
+  "appShell": {
+    "areas": [
+      {
+        "label": "Maintenance",
+        "groups": [
+          {
+            "label": "Overview",
+            "subAreas": [
+              {
+                "page": "maintenance-overview",
+                "title": "Maintenance Overview"
+              }
+            ]
+          },
+          {
+            "label": "Maintenance Records",
+            "subAreas": [
+              {
+                "entity": "guanghui_equipment",
+                "title": "Equipment"
+              },
+              {
+                "entity": "guanghui_maintenancerequest",
+                "title": "Maintenance Requests"
+              },
+              {
+                "entity": "guanghui_workorder",
+                "title": "Work Orders"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "personas": [
+    {
+      "persona": "Maintenance Technician",
+      "jobs": [
+        {
+          "name": "View equipment",
+          "description": "Read equipment details needed to carry out assigned maintenance.",
+          "surfaces": [
+            "Equipment Register",
+            "Equipment Details"
+          ],
+          "privileges": [
+            {
+              "entity": "guanghui_equipment",
+              "access": [
+                "read"
+              ],
+              "scope": "organization"
+            }
+          ]
+        },
+        {
+          "name": "Complete assigned work orders",
+          "description": "Find assigned work and record progress, completion details, and work performed.",
+          "surfaces": [
+            "My Open Work Orders",
+            "Work Order Details",
+            "Maintenance Request Details",
+            "maintenance-overview"
+          ],
+          "privileges": [
+            {
+              "entity": "guanghui_workorder",
+              "access": [
+                "read",
+                "write"
+              ],
+              "scope": "user"
+            },
+            {
+              "entity": "guanghui_maintenancerequest",
+              "access": [
+                "read"
+              ],
+              "scope": "organization"
+            }
+          ]
+        }
+      ],
+      "excludes": [
+        "Inventory",
+        "Purchasing",
+        "Invoicing",
+        "Preventive maintenance scheduling"
+      ]
+    },
+    {
+      "persona": "Maintenance Manager",
+      "jobs": [
+        {
+          "name": "Maintain equipment",
+          "description": "Maintain the equipment register used to identify assets requiring maintenance.",
+          "surfaces": [
+            "Equipment Register",
+            "Equipment Details"
+          ],
+          "privileges": [
+            {
+              "entity": "guanghui_equipment",
+              "access": [
+                "create",
+                "read",
+                "write",
+                "appendTo"
+              ],
+              "scope": "organization"
+            }
+          ]
+        },
+        {
+          "name": "Triage maintenance requests",
+          "description": "Record equipment issues, assess urgency, and track their resolution.",
+          "surfaces": [
+            "Maintenance Request Register",
+            "Requests Awaiting Triage",
+            "Maintenance Request Details"
+          ],
+          "privileges": [
+            {
+              "entity": "guanghui_maintenancerequest",
+              "access": [
+                "create",
+                "read",
+                "write",
+                "append",
+                "appendTo"
+              ],
+              "scope": "organization"
+            }
+          ]
+        },
+        {
+          "name": "Assign work",
+          "description": "Create work orders, select the responsible technician, and set due dates.",
+          "surfaces": [
+            "Maintenance Work Order Register",
+            "Work Order Details"
+          ],
+          "privileges": [
+            {
+              "entity": "guanghui_workorder",
+              "access": [
+                "create",
+                "read",
+                "write",
+                "append",
+                "assign"
+              ],
+              "scope": "organization"
+            },
+            {
+              "entity": "systemuser",
+              "access": [
+                "read"
+              ],
+              "scope": "organization"
+            }
+          ]
+        },
+        {
+          "name": "Monitor overdue maintenance",
+          "description": "Review outstanding requests and work orders to identify overdue work and act on it.",
+          "surfaces": [
+            "Open Maintenance Requests",
+            "Open Maintenance Work Orders",
+            "maintenance-overview"
+          ],
+          "privileges": [
+            {
+              "entity": "guanghui_maintenancerequest",
+              "access": [
+                "read"
+              ],
+              "scope": "organization"
+            },
+            {
+              "entity": "guanghui_workorder",
+              "access": [
+                "read"
+              ],
+              "scope": "organization"
+            },
+            {
+              "entity": "guanghui_equipment",
+              "access": [
+                "read"
+              ],
+              "scope": "organization"
+            }
+          ]
+        }
+      ],
+      "excludes": [
+        "Inventory",
+        "Purchasing",
+        "Invoicing",
+        "Preventive maintenance scheduling"
+      ]
+    }
+  ]
+}

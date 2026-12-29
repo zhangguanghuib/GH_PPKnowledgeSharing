@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 3,
+  "managedAgents": [
+    {
+      "tenantId": "50e627b2-4aa4-4b2f-a97f-a00e384850ca",
+      "environmentId": "30cbcfbf-fe12-e179-98a7-1745d3181719",
+      "agentId": "01731cb3-38cb-41cc-a9e0-a19d97dd1e72",
+      "displayName": "Incident Management Agent",
+      "description": "Helps customers describe and triage issues.",
+      "agentType": "MCSAgent",
+      "agentLocation": "Incident Management Agent",
+      "mcsSchemaName": "cr_incidentmanagementagent",
+      "origin": "AgentHostCLI",
+      "owner": {
+        "objectId": "f096f275-2c21-45c3-a972-3896e4c53ba9",
+        "objectType": "User"
+      },
+      "createdBy": {
+        "objectId": "f096f275-2c21-45c3-a972-3896e4c53ba9",
+        "objectType": "User"
+      },
+      "createdTime": "2026-12-12T11:03:38.5595245+00:00",
+      "changedTime": "2026-12-12T11:03:38.5595245+00:00",
+      "agentState": "Saved",
+      "entityTag": "1"
+    }
+  ],
+  "agentDeployments": []
+}
