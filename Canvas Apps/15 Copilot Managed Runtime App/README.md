@@ -1,3 +1,3 @@
- Shane Young's Blog <br/>
-https://www.powerapps911.com/ <br/>
-https://www.powerapps911.com/blog <br/>
+1. Where you can find the apps?
+
+https://managedapps.cloud.microsoft
