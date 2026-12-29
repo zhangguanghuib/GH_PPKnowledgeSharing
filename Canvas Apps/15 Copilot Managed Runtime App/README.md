@@ -3,7 +3,7 @@
 https://managedapps.cloud.microsoft
 
 2. Official document:
-   https://learn.microsoft.com/en-us/microsoft-copilot-studio/apps-experience/publish-share-app?toc=%2Fcopilot%2Fmanaged-runtime%2Ftoc.json&bc=%2Fcopilot%2Fbreadcrumb%2Ftoc.json&view=o365-worldwide
+https://learn.microsoft.com/en-us/microsoft-copilot-studio/apps-experience/publish-share-app?toc=%2Fcopilot%2Fmanaged-runtime%2Ftoc.json&bc=%2Fcopilot%2Fbreadcrumb%2Ftoc.json&view=o365-worldwide
 
 3. Prompt for reference:
 ```
